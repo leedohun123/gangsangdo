@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>충북 청년 나침반 🧭 | 공공데이터·AI 창업 입지 추천</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== 헤더 ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🧭</span>
+      <div>
+        <div class="brand-name">충북 청년 나침반</div>
+        <div class="brand-sub">공공데이터 · AI 기반 창업 입지 추천</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#" class="nav-link active" data-section="home">홈</a>
+      <a href="#" class="nav-link" data-section="recommend">AI 입지추천</a>
+      <a href="#" class="nav-link" data-section="map">상권 지도</a>
+      <a href="#" class="nav-link" data-section="dashboard">상권 분석</a>
+      <a href="#" class="nav-link" data-section="stores">빈 점포·중개</a>
+      <a href="#" class="nav-link" data-section="about">서비스 개요</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== 홈 ===== -->
+    <section id="home" class="section active">
+      <div class="hero">
+        <div class="hero-text">
+          <div class="hero-badge">2026 충청북도 공공데이터·AI 활용 창업경진대회</div>
+          <h1>창업, 어디서 시작할지<br><em>데이터가 가리키는 방향</em>으로.</h1>
+          <p>충북 11개 시·군의 공공데이터를 AI가 분석해<br>당신의 업종에 가장 맞는 <b>최적 창업 입지</b>를 추천합니다.</p>
+          <div class="hero-cta">
+            <button class="btn-primary" data-goto="recommend">🧭 내 입지 찾기</button>
+            <button class="btn-ghost" data-goto="about">서비스 알아보기</button>
+          </div>
+          <div class="hero-stats">
+            <div><b>11</b><span>충북 시·군 분석</span></div>
+            <div><b>7</b><span>공공데이터 교차분석</span></div>
+            <div><b>AI</b><span>자연어 컨설팅</span></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hc-title">🧭 AI 한줄 진단</div>
+          <p class="hc-quote">"청주는 유동인구가 압도적이지만 경쟁이 치열합니다. 카페 창업이라면 진천 혁신도시 상권이 비용 대비 적합도가 높습니다."</p>
+          <div class="hc-foot">— LLM 기반 입지 컨설팅 예시</div>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature">
+          <div class="f-icon">🤖</div>
+          <h3>AI 입지 추천 · 업종 컨설팅</h3>
+          <p>공실률·경쟁밀집도·유동인구를 분석해 적합도 점수를 산출하고, 추천 사유를 자연어로 설명합니다.</p>
+        </div>
+        <div class="feature">
+          <div class="f-icon">🗺️</div>
+          <h3>빈 점포 지도 시각화</h3>
+          <p>관심 지역의 빈 점포를 지도에 표시하고, 지역별 공실률 순위를 한눈에 제공합니다.</p>
+        </div>
+        <div class="feature">
+          <div class="f-icon">📊</div>
+          <h3>정밀 상권 분석</h3>
+          <p>시·군 간 생존율·매출 추정·계절성을 비교하는 통합 데이터 대시보드를 제공합니다.</p>
+        </div>
+        <div class="feature">
+          <div class="f-icon">🤝</div>
+          <h3>창업 원스톱 지원</h3>
+          <p>입지 탐색 → 상권 분석 → 부동산 중개인 상담 → 계약까지 전 과정을 한 번에 연결합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AI 입지추천 ===== -->
+    <section id="recommend" class="section">
+      <div class="sec-head">
+        <h2>🤖 AI 입지 추천 · 업종 컨설팅</h2>
+        <p>업종과 예산을 선택하면 충북 11개 시·군의 적합도를 점수화하고, AI가 1순위 입지를 자연어로 설명합니다.</p>
+      </div>
+
+      <div class="rec-form">
+        <label class="form-label">① 창업 업종 선택</label>
+        <div class="chips" id="industryChips"></div>
+
+        <label class="form-label">② 월 임대료 예산 (선택)</label>
+        <div class="budget-row">
+          <input type="number" id="budgetInput" placeholder="예: 100" />
+          <span>만원 / 월</span>
+          <button class="btn-primary" id="recommendBtn">입지 분석하기 →</button>
+        </div>
+      </div>
+
+      <div id="recResult" class="rec-result">
+        <div id="consultCard" class="consult-card"></div>
+        <div class="rank-head">📍 충북 시·군 입지 적합도 순위</div>
+        <div id="rankList" class="rank-list"></div>
+      </div>
+    </section>
+
+    <!-- ===== 상권 지도 ===== -->
+    <section id="map" class="section">
+      <div class="sec-head">
+        <h2>🗺️ 상권 지도 · 공실 시각화</h2>
+        <p>핀 크기는 공실률, 색상(빨강→초록)은 <b id="mapIndustryLabel">카페·디저트</b> 입지 적합도를 의미합니다. 핀을 클릭해 상세 정보를 확인하세요.</p>
+      </div>
+      <div class="map-wrap">
+        <div class="map-canvas">
+          <div class="map-title">충청북도</div>
+          <div class="map-shape"></div>
+          <div id="mapPins" class="map-pins"></div>
+          <div id="regionPopup" class="region-popup"></div>
+          <div class="map-legend">
+            <span><i class="lg-low"></i> 낮음</span>
+            <span><i class="lg-mid"></i> 보통</span>
+            <span><i class="lg-high"></i> 높음</span>
+            <span class="lg-note">● 핀 크기 = 공실률</span>
+          </div>
+        </div>
+        <div class="vac-panel">
+          <h3>🏚️ 지역별 공실률 순위</h3>
+          <p class="vac-desc">공실률이 높을수록 빈 점포가 많아 <b>임대 협상에 유리</b>합니다.</p>
+          <div id="vacancyRank" class="vac-rank"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 상권 분석 대시보드 ===== -->
+    <section id="dashboard" class="section">
+      <div class="sec-head">
+        <h2>📊 정밀 상권 분석 대시보드</h2>
+        <p>충북 시·군 간 생존율·임대료·매출 추정·계절성을 통합 비교합니다.</p>
+        <div class="dash-ctrl">
+          <label>업종 기준</label>
+          <select id="dashIndustry"></select>
+        </div>
+      </div>
+      <div class="dash-grid">
+        <div class="dash-card">
+          <h4>📈 월별 수요 계절성</h4>
+          <div class="chart-box"><canvas id="seasonChart"></canvas></div>
+        </div>
+        <div class="dash-card">
+          <h4>🛡️ 시·군별 5년 생존율</h4>
+          <div class="chart-box"><canvas id="survivalChart"></canvas></div>
+        </div>
+        <div class="dash-card">
+          <h4>💰 시·군별 평균 임대료</h4>
+          <div class="chart-box"><canvas id="rentChart"></canvas></div>
+        </div>
+        <div class="dash-card">
+          <h4>💵 월 매출 추정 지수</h4>
+          <div class="chart-box"><canvas id="salesChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 빈 점포 · 중개 ===== -->
+    <section id="stores" class="section">
+      <div class="sec-head">
+        <h2>🤝 빈 점포 · 부동산 중개 원스톱</h2>
+        <p>마음에 드는 빈 점포를 찾고, 근처 부동산 중개인에게 즉시 상담을 연결하세요.</p>
+        <div class="dash-ctrl">
+          <label>업종 필터</label>
+          <select id="storeFilter"></select>
+        </div>
+      </div>
+      <div id="storeList" class="store-list"></div>
+    </section>
+
+    <!-- ===== 서비스 개요 ===== -->
+    <section id="about" class="section">
+      <div class="sec-head">
+        <h2>📋 서비스 개요</h2>
+        <p>서식6 「제품 및 서비스 개발 사업계획서」 1번 항목 기반</p>
+      </div>
+
+      <div class="about-block">
+        <h3>🎯 대상 &amp; 목적</h3>
+        <p><b>대상</b> — 창업 아이디어는 있으나 충북 내 창업 위치를 결정하지 못하는 청년</p>
+        <p><b>목적</b> — 공공데이터 기반 상권 분석 + AI 자연어 컨설팅을 통한 최적 창업 입지 추천</p>
+      </div>
+
+      <div class="about-block">
+        <h3>🔑 핵심 기능</h3>
+        <div class="about-feats">
+          <div><b>① AI 기반 입지 추천 및 업종 컨설팅</b>
+            <ul>
+              <li>충북 내 최적 입지 시각화 및 공실률·경쟁 밀집도·유동인구 분석을 통한 적합도 점수 산출</li>
+              <li>AI 자연어 기반 입지 추천 사유 설명 및 빈 점포별 맞춤형 업종 제안</li>
+              <li>관심 지역 빈 점포 위치 지도 표시 및 지역별 공실률 순위 제공</li>
+            </ul>
+          </div>
+          <div><b>② 정밀 상권 분석 및 창업 원스톱 지원</b>
+            <ul>
+              <li>충북 시·군 간 생존율·매출 추정·계절성 비교 통합 데이터 대시보드</li>
+              <li>최적 입지 탐색 → 상권 분석 → 부동산 중개인 상담 → 계약까지 원스톱 연결</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-block">
+        <h3>🗂️ 활용 공공데이터</h3>
+        <table class="src-table">
+          <thead><tr><th>데이터명</th><th>분야</th><th>활용빈도</th><th>출처(시스템/주소)</th><th>중요성</th></tr></thead>
+          <tbody id="sourceTable"></tbody>
+        </table>
+        <p class="src-foot">※ 본 화면의 수치는 시연용 샘플이며, 실제 서비스는 위 공공 API로 실시간 갱신됩니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>🧭 충북 청년 나침반 · 강상도 팀</span>
+    <span>2026 충청북도 공공데이터·AI 활용 창업경진대회 · 제품 및 서비스 개발 부문</span>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
